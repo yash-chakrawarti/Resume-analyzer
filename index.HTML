@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResumeCheck — Role & Skill Matcher</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: #f3f5f9;
+            color: #1e2436;
+            line-height: 1.6;
+        }
+
+        header {
+            background: #141829;
+            color: #fff;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            font-size: 24px;
+            letter-spacing: -0.5px;
+        }
+
+        header span {
+            color: #7c8aff;
+        }
+
+        .tag {
+            background: #252b45;
+            padding: 6px 14px;
+            border-radius: 6px;
+            font-size: 13px;
+            color: #cfd6f6;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 40px 20px 25px;
+        }
+
+        .hero h2 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .hero h2 span {
+            color: #4f46e5;
+        }
+
+        .hero p {
+            color: #5c647a;
+            max-width: 540px;
+            margin: 0 auto;
+        }
+
+        .wrapper {
+            max-width: 820px;
+            margin: 10px auto 50px;
+            padding: 0 20px;
+        }
+
+        .box {
+            background: #fff;
+            padding: 28px;
+            border-radius: 12px;
+            border: 1px solid #e2e6f0;
+            margin-bottom: 20px;
+        }
+
+        .box h3 {
+            margin-bottom: 18px;
+            font-size: 19px;
+            color: #141829;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            font-size: 14px;
+            margin: 18px 0 7px;
+        }
+
+        input[type="text"], textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d1d6e6;
+            border-radius: 8px;
+            font-size: 15px;
+            font-family: inherit;
+            transition: border-color 0.2s;
+        }
+
+        input[type="text"]:focus, textarea:focus {
+            outline: none;
+            border-color: #4f46e5;
+        }
+
+        textarea {
+            min-height: 140px;
+            resize: vertical;
+        }
+
+        .file-drop {
+            border: 2px dashed #cbd2e6;
+            background: #fafbfe;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .file-drop p {
+            font-size: 14px;
+            color: #5c647a;
+            margin-bottom: 10px;
+        }
+
+        .btn-submit {
+            background: #4f46e5;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 13px 20px;
+            font-size: 15px;
+            font-weight: 600;
+            width: 100%;
+            margin-top: 22px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-submit:hover {
+            background: #4338ca;
+        }
+
+        #resultBox {
+            display: none;
+        }
+
+        .score-display {
+            font-size: 38px;
+            font-weight: 700;
+            color: #4f46e5;
+            margin: 10px 0 18px;
+        }
+
+        .info-block {
+            background: #f8f9fc;
+            padding: 14px 16px;
+            border-radius: 8px;
+            border-left: 4px solid #4f46e5;
+            margin-top: 12px;
+        }
+
+        .info-block strong {
+            display: block;
+            font-size: 14px;
+            margin-bottom: 4px;
+            color: #1e2436;
+        }
+
+        .info-block p {
+            color: #4a5268;
+            font-size: 15px;
+        }
+
+        footer {
+            text-align: center;
+            color: #7c859e;
+            font-size: 14px;
+            padding: 20px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 16px 20px;
+            }
+            .hero h2 {
+                font-size: 26px;
+            }
+            .box {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Resume<span>Check</span></h1>
+    <div class="tag">Skill Matcher</div>
+</header>
+
+<section class="hero">
+    <h2>Check Your <span>Resume Match</span></h2>
+    <p>Compare your resume keywords against target job requirements and spot missing skills.</p>
+</section>
+
+<main class="wrapper">
+    <section class="box">
+        <h3>Resume Details</h3>
+
+        <form id="analyzerForm">
+            <label for="targetRole">Target Job Role</label>
+            <input type="text" id="targetRole" placeholder="e.g. Java Developer, Data Analyst, Web Developer" required>
+
+            <label for="resumeUpload">Upload Resume (.txt or .pdf)</label>
+            <div class="file-drop">
+                <p>Select a file (.txt files will auto-fill the text box below)</p>
+                <input type="file" id="resumeUpload" accept=".pdf,.txt" required>
+            </div>
+
+            <label for="resumeContent">Resume Content / Skills</label>
+            <textarea id="resumeContent" placeholder="Paste your resume text or key skills here..." required></textarea>
+
+            <button class="btn-submit" type="submit">Check Match Score</button>
+        </form>
+    </section>
+
+    <section class="box" id="resultBox">
+        <h3>Analysis Report</h3>
+        <div class="score-display" id="matchScore">0%</div>
+
+        <div class="info-block">
+            <strong>Target Role</strong>
+            <p id="outRole"></p>
+        </div>
+
+        <div class="info-block">
+            <strong>Matched Skills</strong>
+            <p id="outFound"></p>
+        </div>
+
+        <div class="info-block">
+            <strong>Missing Skills</strong>
+            <p id="outMissing"></p>
+        </div>
+
+        <div class="info-block">
+            <strong>Next Steps</strong>
+            <p id="outTips"></p>
+        </div>
+    </section>
+</main>
+
+<footer>
+    ResumeCheck &copy; 2026 &bull; Built for quick skill screening
+</footer>
+
+<script>
+    const analyzerForm = document.getElementById("analyzerForm");
+    const fileInput = document.getElementById("resumeUpload");
+    const contentArea = document.getElementById("resumeContent");
+
+    // Auto-read text if user uploads a .txt file
+    fileInput.addEventListener("change", function () {
+        const file = this.files[0];
+        if (file && file.name.toLowerCase().endsWith(".txt")) {
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                contentArea.value = e.target.result;
+            };
+            reader.readAsText(file);
+        }
+    });
+
+    const roleSkillMap = {
+        "java developer": ["java", "oops", "sql", "git", "dsa", "spring"],
+        "data analyst": ["excel", "sql", "python", "power bi", "statistics", "tableau"],
+        "web developer": ["html", "css", "javascript", "git", "react", "api"]
+    };
+
+    analyzerForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const roleInput = document.getElementById("targetRole").value.trim();
+        const resumeText = contentArea.value.toLowerCase();
+        const uploadedFile = fileInput.files[0];
+
+        if (!uploadedFile) {
+            alert("Please attach your resume file.");
+            return;
+        }
+
+        const fileName = uploadedFile.name.toLowerCase();
+        if (!fileName.endsWith(".pdf") && !fileName.endsWith(".txt")) {
+            alert("Only PDF or TXT files are supported.");
+            return;
+        }
+
+        const key = roleInput.toLowerCase();
+        const expectedSkills = roleSkillMap[key] || [
+            "communication", "problem solving", "project", "teamwork", "git"
+        ];
+
+        const matched = expectedSkills.filter(skill => resumeText.includes(skill));
+        const missing = expectedSkills.filter(skill => !resumeText.includes(skill));
+
+        const percentage = Math.round((matched.length / expectedSkills.length) * 100);
+
+        document.getElementById("matchScore").textContent = percentage + "% Match";
+        document.getElementById("outRole").textContent = roleInput;
+        document.getElementById("outFound").textContent = matched.length ? matched.join(", ") : "None detected";
+        document.getElementById("outMissing").textContent = missing.length ? missing.join(", ") : "All core skills covered";
+
+        document.getElementById("outTips").textContent = missing.length
+            ? "Try building a small project using " + missing.slice(0, 3).join(", ") + " and mention it clearly in your resume."
+            : "Your skill keywords align well. Focus on adding measurable project outcomes.";
+
+        const resultSection = document.getElementById("resultBox");
+        resultSection.style.display = "block";
+        resultSection.scrollIntoView({ behavior: "smooth" });
+    });
+</script>
+
+</body>
+</html>
